@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Raghid Muri</title>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Raghid Muri</h1>
+
+    <p id="greeting"></p>
+    <div class="header-status">
+      <p id="weather-info" class="weather-info">Loading weather...</p>
+      <p id="visit-time" class="visit-time">Time on site: 00:00</p>
+    </div>
+
+    <!-- Navigation links jump to sections on the same page -->
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <button id="theme-toggle" type="button" aria-label="Switch to light mode">
+        <svg
+          class="theme-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main portfolio content -->
+  <main>
+    <!-- About Me section -->
+    <section id = "about">
+      <h3>
+        About Me
+      </h3>
+
+      <p>Computer Science student exploring cybersecurity and secure systems.</p>
+
+      <div>
+        I am a junior <em>Computer Science</em> student at <strong>KFUPM</strong> with a strong interest in cybersecurity. I enjoy learning about security concepts, exploring how systems work, and developing my technical skills through hands-on practice.
+      </div>
+    </section>
+
+    <!-- Projects section -->
+    <!-- Each project is kept as a separate article -->
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <div class="projects-container">
+        <article class="project-card">
+          <img
+            class="project-image"
+            src="./assets/images/suricata-log.jpg"
+            alt="Suricata logs showing network security alerts"
+            loading="lazy"
+            decoding="async"
+          >
+          <h3>Homemade IDPS</h3>
+
+          <p class="project-description">
+            Built and tested a simple network intrusion detection system using
+            Suricata on an Ubuntu Linux virtual machine. I created custom rules to
+            detect ICMP traffic, generated test traffic, and analyzed Suricata alerts.
+          </p>
+
+          <button class="details-button">Show Description</button>
+        </article>
+
+        <article class="project-card">
+          <img
+            class="project-image"
+            src="./assets/images/integritychecksum.jpg"
+            alt="Terminal output showing a file integrity check with SHA-256 hashes"
+            loading="lazy"
+            decoding="async"
+          >
+          <h3>File Integrity Checker</h3>
+
+          <p class="project-description">
+            Built a simple file integrity checker that uses cryptographic hashes to
+            detect whether files have been modified. The program compares a file's
+            current hash with a previously stored value and reports any changes.
+          </p>
+
+          <button class="details-button">Show Description</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact form -->
+    <section id="contact">
+      <h2>Contact</h2>
+
+      <form id="contact-form">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message"></textarea>
+
+        <button type="submit">Send</button>
+      </form>
+
+      <p id="form-message"></p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Raghid Muri</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
