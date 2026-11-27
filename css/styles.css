@@ -115,6 +115,21 @@ section {
   margin-bottom: 41px;
 }
 
+.typewriter-cursor {
+  display: inline-block;
+  height: 1em;
+  margin-left: 2px;
+  border-right: 2px solid currentColor;
+  vertical-align: text-bottom;
+  animation: typewriter-blink 0.8s steps(2, start) infinite;
+}
+
+@keyframes typewriter-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
 /* Projects */
 
 /* Use Flexbox to stack projects vertically with consistent spacing */

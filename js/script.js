@@ -10,6 +10,60 @@ if (hour < 12) {
   greeting.textContent = "Good evening!";
 }
 
+// Type the detailed About Me text while preserving its inline formatting
+const aboutText = document.getElementById("about-text");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (aboutText && !reduceMotion) {
+  const textNodes = [];
+  const walker = document.createTreeWalker(aboutText, NodeFilter.SHOW_TEXT);
+
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    textNodes.push({ node, text: node.textContent });
+  }
+
+  const fullText = textNodes.map(({ text }) => text).join("");
+  const cursor = document.createElement("span");
+  cursor.className = "typewriter-cursor";
+  cursor.setAttribute("aria-hidden", "true");
+  aboutText.setAttribute("aria-label", fullText);
+  aboutText.setAttribute("aria-busy", "true");
+
+  textNodes.forEach(({ node }) => {
+    node.textContent = "";
+  });
+
+  const lastTextNode = textNodes[textNodes.length - 1].node;
+  lastTextNode.parentNode.insertBefore(cursor, lastTextNode.nextSibling);
+
+  let nodeIndex = 0;
+  let characterIndex = 0;
+
+  function typeNextCharacter() {
+    while (
+      nodeIndex < textNodes.length &&
+      characterIndex >= textNodes[nodeIndex].text.length
+    ) {
+      nodeIndex++;
+      characterIndex = 0;
+    }
+
+    if (nodeIndex >= textNodes.length) {
+      cursor.remove();
+      aboutText.setAttribute("aria-busy", "false");
+      return;
+    }
+
+    const { node, text } = textNodes[nodeIndex];
+    node.textContent += text[characterIndex];
+    characterIndex++;
+    window.setTimeout(typeNextCharacter, 27);
+  }
+
+  window.setTimeout(typeNextCharacter, 27);
+}
+
 // Show or hide each project description when the button is clicked
 const detailsButtons = document.querySelectorAll(".details-button");
 
