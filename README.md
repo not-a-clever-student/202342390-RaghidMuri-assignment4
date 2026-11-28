@@ -6,6 +6,12 @@ This project is my personal portfolio website, built using HTML, CSS, and JavaSc
 
 The website includes an About Me section, a Projects section, and a Contact section. It also displays the current temperature in Dhahran using a weather API, tracks the time a visitor has spent on the page, and lets visitors switch between light and dark modes. The About Me text uses a typewriter effect that makes the text appear as if it is being typed live.
 
+## Live Deployment
+
+The website is deployed using GitHub Pages and is publicly accessible at:
+
+[View the live portfolio](https://not-a-clever-student.github.io/202342390-RaghidMuri-assignment4/)
+
 ## Features
 
 - About Me section
