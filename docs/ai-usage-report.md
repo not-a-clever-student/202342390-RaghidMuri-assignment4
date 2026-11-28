@@ -2,60 +2,49 @@
 
 ## Tools Used & Use Cases
 
-I used GitHub Copilot while working on Assignment 3. The exported Copilot conversation used two models: **MAI Code 2 Flash** and **GPT-6 Luna**. These were both used within **one conversation**, not separate conversations.
+I used GitHub Copilot while working on Assignment 4. The exported Copilot conversation used the **GPT-6 Luna** model.
 
 I mainly used Copilot for:
 
-- Helping integrate the Open-Meteo weather API and display Dhahran's temperature
-- Moving the weather information into the top-right area of the header
-- Helping implement a timer showing how long a visitor has stayed on the site
-- Adding and explaining light/dark theme switching with `localStorage`
-- Investigating weather text colors in light mode
-- Improving the theme toggle's appearance, icons, and accessibility attributes
-- Explaining JavaScript concepts such as `document.getElementById()`, `fetch()`, and theme switching
-- Adjusting image markup, including `loading="lazy"` and `decoding="async"`
+- Implementing a typewriter effect for the About Me text
+- Adding a blinking cursor that disappears when the animation finishes
+- Preserving the existing text formatting
 
-For example, I asked Copilot to put the weather information in the header instead of a separate section, then asked it to explain the JavaScript. I also requested changes to the theme toggle so that it used an icon rather than a text label.
+I asked Copilot to apply the typewriter effect only to the About Me text while keeping the rest of the website unchanged.
 
 ## Benefits & Challenges
 
-GitHub Copilot helped me add functionality to my existing portfolio and understand the JavaScript behind it. Its explanations were useful for learning how API requests, DOM updates, timers, and saved theme preferences work.
+GitHub Copilot helped me implement the typewriter effect while keeping the existing portfolio design simple and organized.
 
-One challenge was the appearance of the weather text in light mode. I asked Copilot to investigate and adjust the styling so that it would be readable. Another challenge was choosing the appearance of the theme toggle. I requested different icon and border designs to match the portfolio.
+One challenge was that the animation initially did not appear on Firefox after deploying the website, although it worked on other browsers. The animation later worked on Firefox without further code changes.
 
-I reviewed the suggestions instead of treating the first answer as final. I asked follow-up questions when I did not understand the code or when a change did not produce the appearance I wanted.
+Another challenge was the slight decrease in Lighthouse performance scores after adding the typewriter effect. However, the website still achieved performance scores of 92 on mobile and 96 on desktop.
 
 ## Learning Outcomes
 
-While using Copilot, I learned more about:
+The implementation introduced me to:
 
-- Requesting and displaying external API data using `fetch()` and `async`/`await`
-- Handling API failures with `try`/`catch`
-- Finding and updating HTML elements using `document.getElementById()` and `textContent`
-- Tracking elapsed time with `Date.now()` and `setInterval()`
-- Managing and remembering the selected theme with `localStorage`
-- Adding and removing CSS classes with `classList.toggle()`
-- Using `aria-label` and `aria-pressed` for an icon-based toggle button
-- Improving image loading with `loading="lazy"` and `decoding="async"`
-- Reviewing AI-generated code and requesting revisions to fit an existing design
-
-I also improved my understanding of how HTML, CSS, and JavaScript work together in a portfolio website.
+- Using `setTimeout()` to display text character by character
+- Using `document.createTreeWalker()` to access text nodes while preserving HTML formatting
+- Using CSS animations to create a blinking cursor
+- Using `window.matchMedia()` to respect reduced-motion preferences
+- Testing animations across different browsers
 
 ## Responsible Use & Modifications
 
-I directed Copilot's work through specific requests and reviewed the proposed code and changes.
+I directed Copilot's work through a specific request to implement a typewriter effect only for the About Me text.
 
-For the weather feature, I asked for the temperature to appear in the top-right of the header instead of in a separate weather section. For theme management, I requested a remembered light/dark selection and later asked to change the toggle from a text-based button to an icon-based design. When the weather text did not look right in light mode, I asked for further styling changes.
+I requested a reasonable typing speed, a blinking cursor that disappears when the animation finishes, and compatibility with mobile and desktop browsers.
 
-For the project images, I used Squoosh to compress the files separately and used Copilot to help adjust the image markup, including adding lazy-loading and asynchronous-decoding attributes. I also requested an adjustment to the File Integrity Checker image presentation.
+I reviewed the generated code and tested the animation on the deployed website across different browsers. I also performed Lighthouse testing to check the website's performance after adding the animation.
 
-Where suggested code met my needs, I did not change it only for the sake of changing it. I reviewed the code and asked questions so I could understand it. I checked the portfolio's appearance and behavior in the browser. Performance testing with Lighthouse was also performed.
+Where the generated code met my needs, I did not change it only for the sake of changing it.
 
 ## Usage Log
 
 | ID | Tool (model) | Date | Purpose | Files affected | What you changed and how you verified it |
-|----|--------------|------|---------|----------------|------------------------------------------|
-| C01 | GitHub Copilot (MAI Code 2 Flash; GPT-6 Luna) | 21-11-2026 | One exported conversation covering weather API integration, visitor timer, remembered theme switching, toggle icons, CSS debugging, and image-loading improvements. Related commits: `313969f`, `987231f`, `5cc83db`, `6bac4af`. | `index.html`, `css/styles.css`, `js/script.js` | I read and reviewed the generated code and asked Copilot to explain unfamiliar JavaScript. I changed the weather display from a separate section to the top-right of the header, adjusted the theme toggle to use an icon, and investigated the weather text color in light mode. Where the timer and API logic already met my needs, no further changes were necessary. I opened the portfolio in the browser to review the weather display, timer, theme control, and layout. I compressed the project images with Squoosh, reviewed the updated image markup, and ran Lighthouse to examine performance. Related changes are recorded in the listed commits. |
+|---|---|---|---|---|---|
+| C01 | GitHub Copilot (GPT-6 Luna) | 27-11-2026 | Implementing a typewriter effect for the About Me text with a blinking cursor, preserved HTML formatting, and reduced-motion support. | `index.html`, `css/styles.css`, `js/script.js` | I requested that the animation apply only to the About Me text while keeping the rest of the website unchanged. I reviewed the generated code, tested the animation across browsers, and ran Lighthouse to check performance. |
 
 ## Declaration
 
@@ -63,17 +52,10 @@ I declare that this report and the attached evidence document all of my AI use i
 
 **Name:** Raghid Muri  
 **Student ID:** 202342390  
-**Date:** 21-11-2026
+**Date:** 28-11-2026
 
 ## AI-Assisted Commits
 
-The following Assignment 3 commits contain GitHub Copilot-assisted work:
+- `bb6065c` - Implemented a TypeWriter effect to About me — GitHub Copilot (GPT-6 Luna)
 
-- `313969f` - Added weather API to get weather in Dhahran — GitHub Copilot (MAI Code 2 Flash)
-- `987231f` - Added Counter to display how long a person has stayed on the site — GitHub Copilot (MAI Code 2 Flash)
-- `5cc83db` - Added feature to remember/switch between modes — GitHub Copilot (MAI Code 2 Flash and GPT-6 Luna)
-- `6bac4af` - Changed Images to become compressed & Improved Performance Overall — GitHub Copilot (GPT-6 Luna)
-
-The conversation is recorded as **C01** because it is one exported Copilot chat even though more than one model was used. Each listed commit includes an `Assisted-by` attribution. The original Copilot conversation export should be kept complete and unedited in the AI evidence submitted separately on Blackboard.
-
-The Assignment 2 files were copied into this repository as the starting point for Assignment 3. Their earlier AI usage was documented with Assignment 2.
+I recorded the Copilot conversation as **C01** and included an `Assisted-by` attribution in the commit message.

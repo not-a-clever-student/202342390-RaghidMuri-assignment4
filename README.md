@@ -1,14 +1,15 @@
-# Raghid Muri Portfolio - Assignment 3
+# Raghid Muri Portfolio - Assignment 4
 
 ## Project Description
 
 This project is my personal portfolio website, built using HTML, CSS, and JavaScript. The goal is to make the website interactive and add more advanced functionality while keeping the design simple and organized.
 
-The website includes an About Me section, a Projects section, and a Contact section. It also displays the current temperature in Dhahran using a weather API, tracks the time a visitor has spent on the page, and lets visitors switch between light and dark modes.
+The website includes an About Me section, a Projects section, and a Contact section. It also displays the current temperature in Dhahran using a weather API, tracks the time a visitor has spent on the page, and lets visitors switch between light and dark modes. The About Me text uses a typewriter effect that makes the text appear as if it is being typed live.
 
 ## Features
 
 - About Me section
+- Typewriter effect for the About Me text
 - Two projects with images
 - Show and hide project descriptions using JavaScript
 - Contact form with input validation
@@ -47,7 +48,7 @@ No extra packages or backend are required. An internet connection is needed to r
 
 ## AI Usage
 
-I used GitHub Copilot as a support tool while developing the advanced features of my portfolio. The Copilot conversation used the MAI Code 2 Flash and GPT-6 Luna models. It helped with the weather API integration, visitor timer, theme management, icon improvements, debugging, and performance-related changes.
+I used GitHub Copilot as a support tool while developing the advanced features of my portfolio. The Copilot conversation used the MAI Code 2 Flash and GPT-6 Luna models. It helped with the weather API integration, visitor timer, theme management, icon improvements, debugging, and performance-related changes. I also used GPT-6 Luna to help implement the typewriter effect in the About Me section.
 
 I reviewed the generated suggestions, made design decisions to keep the features consistent with my portfolio, and checked the website's behavior in the browser. More information about the AI usage, learning outcomes, and related commits is available in:
 
@@ -56,6 +57,7 @@ I reviewed the generated suggestions, made design decisions to keep the features
 ## How to Use
 
 - Use the navigation links to move between the About, Projects, and Contact sections.
+- View the About Me text as it is typed automatically when the page loads.
 - View the current temperature in Dhahran near the top of the page. If the API request fails, an error message appears instead.
 - View the timer to see how long the page has been open during the current visit.
 - Click the theme icon to switch between light and dark modes. The selected theme is remembered after refreshing the page.
@@ -69,7 +71,7 @@ I reviewed the generated suggestions, made design decisions to keep the features
 ## Project Structure
 
 ```text
-.
+202342390-RaghidMuri-assignment4/
 ├── README.md
 ├── index.html
 ├── css/
@@ -81,5 +83,8 @@ I reviewed the generated suggestions, made design decisions to keep the features
 ├── docs/
 │   ├── ai-usage-report.md
 │   └── technical-documentation.md
+├── presentation/
+│   ├── slides.pdf
+│   └── demo-video.mp4
 └── .gitignore
 ```

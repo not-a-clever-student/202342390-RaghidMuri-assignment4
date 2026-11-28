@@ -5,10 +5,11 @@
 The project is separated into different files and folders to keep the code organized.
 
 - `index.html` contains the main structure and content of the website.
-- `css/styles.css` contains the design, layout, theme, and transition styles.
-- `js/script.js` contains the JavaScript features, weather API request, timer, theme management, and form validation.
+- `css/styles.css` contains the design, layout, theme, animation, and transition styles.
+- `js/script.js` contains the JavaScript features, weather API request, timer, theme management, typewriter effect, and form validation.
 - `assets/images/` contains the project images.
 - `docs/` contains the technical documentation and AI usage report.
+- `presentation/` contains the presentation slides and demonstration video.
 - `.gitignore` tells Git which local files or folders should not be tracked.
 - `README.md` describes the project and how to run it.
 
@@ -21,6 +22,8 @@ The website is divided into three main sections:
 - Contact
 
 I also used a header with navigation links and a footer. The header displays a greeting, the current temperature in Dhahran, a visitor timer, and a button for switching between light and dark modes.
+
+The detailed About Me text uses the `about-text` ID so JavaScript can apply the typewriter effect without affecting other sections.
 
 Each project is placed inside an `article` element because each project is its own separate piece of content. Each project includes an image and a button that allows the user to show or hide its description.
 
@@ -38,9 +41,13 @@ The project descriptions are hidden by default using CSS and are displayed when 
 
 The navigation links use a transition so their color changes smoothly when the user hovers over them.
 
+The typewriter effect uses the `typewriter-cursor` class to display a blinking cursor. The cursor uses `currentColor` so its color matches the text in both light and dark modes.
+
 ## Dynamic Interaction
 
 The website includes interactive features in the Projects section and a theme toggle button in the navigation.
+
+The detailed About Me text is displayed character by character when the page loads, creating a typewriter effect.
 
 Each project includes a `Show Description` button. When the user clicks the button:
 
@@ -97,6 +104,8 @@ The navigation links use a CSS transition for their hover effect. When the user 
 
 The body also uses a short transition for background and text colors when switching between light and dark modes.
 
+The About Me text uses a typewriter effect that displays one character approximately every 30 milliseconds. The cursor uses a CSS animation called `typewriter-blink` with a duration of `0.8s`. The cursor is removed when the typing animation finishes.
+
 ## Responsive Design
 
 The project images shrink when needed because they use `max-width: 100%`. Flexbox is used in the navigation and projects section to help organize the layout.
@@ -114,6 +123,16 @@ The website displays a greeting depending on the user's local time. JavaScript c
 - Good morning
 - Good afternoon
 - Good evening
+
+### Typewriter Effect
+
+The typewriter effect is applied to the detailed About Me text when the page loads.
+
+JavaScript uses `document.getElementById("about-text")` to select the text container and `document.createTreeWalker()` to access its text nodes. This allows the text to be displayed character by character while preserving the existing bold and italic formatting.
+
+The `typeNextCharacter()` function uses `setTimeout()` with a delay of 30 milliseconds to display each character. A blinking cursor is created at the beginning of the animation and removed when all characters have been displayed.
+
+The animation also uses `window.matchMedia()` to check the user's reduced-motion preferences. If reduced motion is enabled, the original text is displayed without the animation.
 
 ### Project Descriptions
 
@@ -155,6 +174,8 @@ The CSS limits image width so images remain responsive, and the JavaScript is ke
 
 I also used Lighthouse to check the website's performance before making image improvements.
 
+After adding the typewriter effect, I tested the website again using Lighthouse. The performance scores decreased from 98 on both mobile and desktop to 92 on mobile and 96 on desktop.
+
 ## Testing
 
 I tested the website by:
@@ -171,5 +192,6 @@ I tested the website by:
 - Observing the visitor timer update while the page is open
 - Switching between light and dark modes and checking the text appearance
 - Checking the navigation link hover transition
-- Using Lighthouse to check page performance
+- Testing the typewriter effect on the deployed website across different browsers
+- Using Lighthouse to check page performance after adding the typewriter effect
 - Checking the browser console for errors
